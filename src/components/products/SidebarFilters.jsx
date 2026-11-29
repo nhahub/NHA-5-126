@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 
-export default function SidebarFilters({ categories, brands }) {
+export default function SidebarFilters({ categories, brands,showCategories = true }) {
   const [searchParams, setSearchParams] = useSearchParams();
   
   const activeCategory = searchParams.get("category");
@@ -21,7 +21,8 @@ export default function SidebarFilters({ categories, brands }) {
 
   return (
     <aside className="w-full md:w-64 flex-shrink-0 font-body text-sm">
-      
+            {showCategories && (                                    // <-- OPENING
+
       <div className="mb-8">
         <h3 className="font-heading font-bold text-ink text-xs uppercase tracking-[0.15em] mb-4">Category</h3>
         <ul className="space-y-3 max-h-60 overflow-y-auto pr-2">
@@ -42,7 +43,7 @@ export default function SidebarFilters({ categories, brands }) {
           })}
         </ul>
       </div>
-
+            )}
       <div className="mb-8 pt-6 border-t border-warmgray">
         <h3 className="font-heading font-bold text-ink text-xs uppercase tracking-[0.15em] mb-4">Brand</h3>
         <ul className="space-y-3">
