@@ -20,9 +20,9 @@ const defaultCodes = {
   2025: 20
 }
 
-export const formatPrice = (price) =>
-  `$${Number(price).toFixed(2)}`
-
+export const formatPrice = (price) => {
+  return `$${Number(price).toFixed(2)}`
+}
 const steps = [
   'Shipping information',
   'Delivery & payment',
@@ -30,6 +30,7 @@ const steps = [
 ]
 
 export default function CheckoutPage({ validCodes = defaultCodes }) {
+
   const dispatch = useDispatch()
 
   const items = useSelector(selectCartItems)
@@ -47,6 +48,7 @@ export default function CheckoutPage({ validCodes = defaultCodes }) {
     country: 'Egypt'
   })
 
+ 
   const [delivery, setDelivery] = useState('standard')
   const [payment, setPayment] = useState('card')
 
@@ -56,43 +58,54 @@ export default function CheckoutPage({ validCodes = defaultCodes }) {
 
   const [order, setOrder] = useState(null)
 
-  const shippingCost = delivery === 'express' ? 18 : 0
+  let shippingCost = 0
+
+  if (delivery === 'express') {
+    shippingCost = 18
+  }
+
   const discountAmount = subtotal * discount / 100
   const total = subtotal + shippingCost - discountAmount
 
   const applyCode = () => {
-    if (validCodes[code]) {
-      setDiscount(validCodes[code])
+
+    const discountValue = validCodes[code]
+
+    if (discountValue) {
+      setDiscount(discountValue)
       setCodeMsg('Code applied')
     } else {
       setDiscount(0)
       setCodeMsg('This code is not valid')
     }
+
   }
 
   const handleCodeChange = (value) => {
-    setCode(value.replace(/\D/g, ''))
+    const numbersOnly = value.replace(/\D/g, '')
+
+    setCode(numbersOnly)
     setDiscount(0)
     setCodeMsg('')
   }
 
   const placeOrder = () => {
+
     const newOrder = {
-      reference: `TV-${Math.floor(100000 + Math.random() * 900000)}`,
-      date: new Date().toLocaleDateString('en-US', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric'
-      }),
-      items,
-      shipping,
-      delivery,
-      payment,
-      subtotal,
-      shippingCost,
-      discount,
-      discountAmount,
-      total
+      reference: `TV-${Date.now()}`,
+
+      date: new Date().toLocaleDateString('en-US'),
+
+      items: items,
+      shipping: shipping,
+      delivery: delivery,
+      payment: payment,
+
+      subtotal: subtotal,
+      shippingCost: shippingCost,
+      discount: discount,
+      discountAmount: discountAmount,
+      total: total
     }
 
     setOrder(newOrder)
@@ -102,7 +115,6 @@ export default function CheckoutPage({ validCodes = defaultCodes }) {
     setStep(4)
   }
 
- 
   if (items.length === 0 && !order) {
     return <Navigate to="/cart" replace />
   }
@@ -113,39 +125,46 @@ export default function CheckoutPage({ validCodes = defaultCodes }) {
 
   return (
     <div className="bg-ivory text-ink min-h-[calc(100vh-116px)]">
+
+      {/* Steps */}
       <div className="px-5 sm:px-10 lg:px-[5%]">
         <div className="max-w-[1280px] mx-auto grid grid-cols-3 gap-4">
 
-          {steps.map((name, i) => (
-            <div
-              key={name}
-              className={`border-t-2 pt-3 ${
-                step >= i + 1
-                  ? 'border-signal'
-                  : 'border-warmgray'
-              }`}
-            >
-              <span className={`text-[10px] font-bold mr-2 ${
-                step >= i + 1 ? 'text-signal' : 'text-muted'
-              }`}>
-                {String(i + 1).padStart(2, '0')}
-              </span>
+          {steps.map((name, index) => {
 
-              <span className={`text-xs font-semibold ${
-                step === i + 1 ? 'text-ink' : 'text-muted'
-              }`}>
-                {name}
-              </span>
-            </div>
-          ))}
+            const stepNumber = index + 1
+            const isActive = step === stepNumber
+            const isCompleted = step >= stepNumber
+
+            return (
+              <div
+                key={name}
+                className={`border-t-2 pt-3 ${
+                  isCompleted ? 'border-signal' : 'border-warmgray'
+                }`}
+              >
+
+                <span className={`text-[10px] font-bold mr-2 ${
+                  isCompleted ? 'text-signal' : 'text-muted'
+                }`}>
+                  {String(stepNumber).padStart(2, '0')}
+                </span>
+
+                <span className={`text-xs font-semibold ${
+                  isActive ? 'text-ink' : 'text-muted'
+                }`}>
+                  {name}
+                </span>
+
+              </div>
+            )
+          })}
 
         </div>
       </div>
-
       <div className="px-5 sm:px-10 lg:px-[5%] py-10 sm:py-14">
 
-        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(320px,1fr)] gap-12 lg:gap-24 items-start">
-
+         <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
           <section className="max-w-[560px] w-full">
 
             {step === 1 && (
@@ -180,9 +199,7 @@ export default function CheckoutPage({ validCodes = defaultCodes }) {
             )}
 
           </section>
-
           <div className="lg:justify-self-end w-full lg:max-w-[360px]">
-
             <OrderSummary
               subtotal={subtotal}
               shippingCost={shippingCost}
@@ -194,11 +211,10 @@ export default function CheckoutPage({ validCodes = defaultCodes }) {
               handleCodeChange={handleCodeChange}
               applyCode={applyCode}
             />
-
           </div>
-
         </div>
       </div>
+
     </div>
   )
 }
