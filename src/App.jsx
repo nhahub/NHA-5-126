@@ -8,6 +8,7 @@ import Categories from './Pages/categories/Categories'
 import CartPage from './Pages/CartPage'
 import CheckoutPage from './Pages/checkout/CheckoutPage'
 import Accessories from "./pages/Accessories/Accessories";
+import CategoryDetails from './Pages/CategoryDetails'
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/accessories" element={<Accessories />} />
+          <Route path="/category/:categoryName" element={<CategoryDetails />} />
         </Route>
       </Routes>
     </BrowserRouter>

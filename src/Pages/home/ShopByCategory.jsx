@@ -4,37 +4,37 @@ const categories = [
   {
     name: "Smartphones",
     image: "/src/assets/images/smartphones.jpg",
-    link: "/products?category=smartphones",
+    link: "/category/smartphones?category=smartphones",
     span: "md:col-span-4",
   },
   {
     name: "Laptops",
     image: "/src/assets/images/laptops.jpg",
-    link: "/products?category=laptops",
+    link: "/category/laptops?category=laptops",
     span: "md:col-span-5",
   },
   {
     name: "Audio",
     image: "/src/assets/images/sony.png",
-    link: "/products?category=mobile-accessories",
+    link: "/category/audio?category=mobile-accessories",
     span: "md:col-span-3",
   },
   {
     name: "Smartwatches",
     image: "/src/assets/images/apple.png",
-    link: "/products?category=mobile-accessories&q=watch",
+    link: "/category/smartwatches?category=mobile-accessories&q=watch",
     span: "md:col-span-3",
   },
   {
     name: "Gaming",
     image: "/src/assets/images/gaming.jpg",
-    link: "/products",
+    link: "/category/gaming?category=laptops",
     span: "md:col-span-4",
   },
   {
     name: "Accessories",
     image: "/src/assets/images/accessories.jpg",
-    link: "/accessories?category=mobile-accessories",
+    link: "/category/accessories?category=mobile-accessories",
     span: "md:col-span-5",
   },
 ];
@@ -59,7 +59,8 @@ export default function ShopByCategory() {
   return (
     <section className="bg-[#F6F3EC] px-6 py-20 md:px-12">
       <div className="mx-auto max-w-7xl">
-        {/* Header */}
+
+        {/* عنوان السيكشن */}
         <div className="mb-10 flex items-end justify-between gap-6">
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#E8714A]">
@@ -79,7 +80,7 @@ export default function ShopByCategory() {
           </Link>
         </div>
 
-       
+        {/* هنا بنعرض الأقسام */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-12 md:gap-5">
           {categories.map((category, i) => (
             <Link
@@ -95,11 +96,12 @@ export default function ShopByCategory() {
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-             
+              {/* رقم الكارت */}
               <span className="absolute left-6 top-6 bg-[#E8714A] px-3 py-2 text-xs font-semibold text-white">
                 /{String(i + 1).padStart(2, "0")}
               </span>
 
+              {/* اسم القسم */}
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-8 text-white">
                 <div>
                   <p className="mb-1 text-[10px] font-medium uppercase tracking-[0.2em] text-white/80">
