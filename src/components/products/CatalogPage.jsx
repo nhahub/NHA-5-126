@@ -74,7 +74,8 @@ export default function CatalogPage({
         <SearchSortBar resultCount={filteredProducts.length} />
 
         <div className="flex flex-col md:flex-row gap-10 mt-8">
-          <SidebarFilters categories={categories} brands={brands}   showCategories={showCategories}/>
+          <SidebarFilters categories={categories} brands={brands}   showCategories={showCategories}
+/>
 
           <div className="flex-1">
             <ProductsGrid products={filteredProducts} loading={loading} showDiscount={showDiscount} />
