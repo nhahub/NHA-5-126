@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-// بنستخدم useState عشان نخزن البيانات اللي اليوزر بيكتبها
 function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -10,11 +9,11 @@ function Contact() {
 
 
   function handleSubmit(e) {
-    e.preventDefault(); // بنمنع الصفحة إنها تعمل Reload
+    e.preventDefault(); 
 
     alert("Thank you! Your message has been received.");
 
-    // بنفضي كل الخانات بعد ال send
+    
     setName("");
     setEmail("");
     setPhone("");
@@ -49,7 +48,7 @@ function Contact() {
           </div>
         </div>
 
-        {/* الجزء الرئيسي اللي فيه الكارت والفورم */}
+      
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
 
        
@@ -81,7 +80,7 @@ function Contact() {
             </div>
           </div>
 
-          {/* الفورم اللي اليوزر هيكتب فيه بياناته ورسالته */}
+          
           <form
             onSubmit={handleSubmit}
             className="lg:col-span-3 bg-white rounded-2xl p-7 md:p-10"
