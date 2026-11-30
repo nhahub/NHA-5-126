@@ -58,13 +58,21 @@ Prerequisites
 - npm
 - Git
 1. Clone the repository
+```bash 
 git clone https://github.com/nhahub/NHA-5-126.git
+```
 2. Enter the project directory
+```bash
 cd NHA-5-126
+```
 3. Install dependencies
+```bash
 npm install
+```
 4. Start the development server
+```bash
 npm run dev
+```
 Open the local URL printed in the terminal.
 Confirm the repository's root directory and package.json scripts if the commands above do not match the checked-in project configuration.
 
