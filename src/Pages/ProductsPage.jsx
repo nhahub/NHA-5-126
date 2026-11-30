@@ -12,6 +12,7 @@ export default function ProductsPage() {
       products={products}
       loading={loading}
       error={error}
+      showCategories={false}
     />
   );
 }
