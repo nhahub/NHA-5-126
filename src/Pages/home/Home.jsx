@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
-import Hero from '../../components/Hero'
-import Featured from '../../components/Featured.jsx'
-import homeHero from '../../assets/images/Container.png'
-import AudioHero from '../../components/AudioHero'
-import NewArrivals from '../../components/NewArrivals'
-import ShopByCategory from '../../components/ShopByCategory'
-import { productService } from '../../Helpers/productService'
 
+import Hero from './Hero'
+import Featured from './Featured'
+import homeHero from '../../assets/images/Container.png'
+import AudioHero from './AudioHero'
+import NewArrivals from './NewArrivals'
+import ShopByCategory from './ShopByCategory'
+
+import { productService } from '../../Helpers/productService'
 export default function Home() {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)

@@ -1,8 +1,12 @@
+
 import React from 'react'
-import audioHero from '../assets/images/hero2.png'
-import arrow from '../assets/icons/pointer.png'
+import { useNavigate } from 'react-router-dom'
+import audioHero from '../../assets/images/hero2.png'
+import arrow from '../../assets/icons/pointer.png'
 
 export default function AudioHero() {
+  const navigate = useNavigate()
+
   return (
     <section className="grid grid-cols-2 min-h-[75vh]">
 
@@ -15,11 +19,12 @@ export default function AudioHero() {
       </div>
 
       <div className="bg-[#e85d2a] text-white px-12 py-16 flex flex-col justify-center items-start">
-        <p className="text-[10px] font-bold tracking-widest mb-5 font-inter ">
+
+        <p className="text-[10px] font-bold tracking-widest mb-5 font-inter">
           A BETTER KIND OF QUIET
         </p>
 
-        <h1 className="text-[64.11px]  font-medium font-heading  leading-[1.05] mb-8">
+        <h1 className="text-[64.11px] font-medium font-heading leading-[1.05] mb-8">
           MAKE SPACE
           <br />
           FOR <span className="italic font-serif font-georgia">SOUND.</span>
@@ -30,14 +35,19 @@ export default function AudioHero() {
           edit puts clarity, comfort, and character first.
         </p>
 
-        <button className="group inline-flex items-center gap-3 whitespace-nowrap bg-white text-gray-900 px-6 py-4 text-sm hover:bg-gray-100 transition duration-300">
-  Shop the audio edit
-  <img
-    src={arrow}
-    alt=""
-    className="w-4 h-4 object-contain transition-transform duration-300 group-hover:translate-x-2"
-  />
-</button>
+        <button
+          onClick={() => navigate('/products')}
+          className="cursor-pointer group inline-flex items-center gap-3 whitespace-nowrap bg-white text-gray-900 px-6 py-4 text-sm hover:bg-gray-100 transition duration-300"
+        >
+          Shop the audio edit
+
+          <img
+            src={arrow}
+            alt=""
+            className="w-4 h-4 object-contain transition-transform duration-300 group-hover:translate-x-2"
+          />
+        </button>
+
       </div>
 
     </section>

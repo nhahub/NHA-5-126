@@ -1,6 +1,9 @@
+
 import React from 'react'
-import homeHero from '../assets/images/container.png'
-import arrow from '../assets/icons/pointer.png'
+import { useNavigate } from 'react-router-dom'
+import homeHero from '../../assets/images/container.png'
+import arrow from '../../assets/icons/pointer.png'
+
 export default function Hero({
   bg,
   title,
@@ -10,6 +13,8 @@ export default function Hero({
   secondBtn,
   secondBtnContent
 }) {
+  const navigate = useNavigate()
+
   return (
     <section className="grid grid-cols-1 lg:grid-cols-2 items-center bg-[#F6F3EC] text-[#191919] px-6 sm:px-10 lg:px-[5%] py-12 lg:py-0 min-h-[600px] lg:min-h-[657px]">
 
@@ -27,28 +32,34 @@ export default function Hero({
           {title}
         </h1>
 
-        <p className="text-[15px] font-inter sm:text-base text-[#706F69] leading-7 max-w-lg  mb-9">
+        <p className="text-[15px] font-inter sm:text-base text-[#706F69] leading-7 max-w-lg mb-9">
           {desc}
         </p>
 
         <div className="flex flex-wrap items-center gap-6">
 
           {btn && (
-            <button className="bg-[#F06432] font-inter  text-white px-6 py-4 text-[12px] font-semibold hover:bg-[#191919] transition-colors duration-300">
+            <button
+              onClick={() => navigate('/products')}
+              className="cursor-pointer bg-[#F06432] font-inter text-white px-6 py-4 text-[12px] font-semibold hover:bg-[#191919] transition-colors duration-300"
+            >
               {btnContent}
               <span className="ml-5">→</span>
             </button>
           )}
 
           {secondBtn && (
-            <button className="group flex items-center gap-3 border-b border-[#191919] pb-2 font-inter text-[12px]   font-semibold text-[#191919] hover: hover:transition-colors duration-300">
+            <button
+              onClick={() => navigate('/categories')}
+              className="cursor-pointer group flex items-center gap-3 border-b border-[#191919] pb-2 font-inter text-[12px] font-semibold text-[#191919] hover:text-[#F06432] transition-colors duration-300"
+            >
               {secondBtnContent}
 
               <img
-  src={arrow}
-  alt=""
-  className="w-4 h-4 object-contain transition-transform duration-300 group-hover:translate-x-2"
-/>
+                src={arrow}
+                alt=""
+                className="w-4 h-4 object-contain transition-transform duration-300 group-hover:translate-x-2"
+              />
             </button>
           )}
 
@@ -56,13 +67,11 @@ export default function Hero({
       </div>
 
       <div className="relative flex justify-center items-center min-w-0 w-full">
-
         <img
           src={bg || homeHero}
           alt="TechVault electronics collection"
-          className="w-full h-auto max-h-[610]  max-w-[581.73] mb-6 mt-6 object-contain"
+          className="w-full h-auto max-h-[610px] max-w-[582px] mb-6 mt-6 object-contain"
         />
-
       </div>
 
     </section>

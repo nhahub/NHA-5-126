@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 
-// الصف الأول: 4 + 5 + 3  |  الصف التاني: 3 + 4 + 5
 const categories = [
   {
     name: "Smartphones",
