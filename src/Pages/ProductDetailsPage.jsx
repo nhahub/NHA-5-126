@@ -267,7 +267,7 @@ export default function ProductDetailsPage() {
                 {product.description}
               </p>
 
-              {/* Category */}
+              
               <div className="border-t border-[#d9d4ca] pt-5 mb-8">
                 <div className="flex items-center justify-between gap-4 text-xs">
                   <span className="font-semibold">Category</span>
@@ -278,7 +278,7 @@ export default function ProductDetailsPage() {
                 </div>
               </div>
 
-              {/* Quantity and Add to Cart */}
+              
               <div className="flex flex-col sm:flex-row gap-3 mb-3">
 
                 <div className="flex items-center justify-between border border-[#d9d4ca] h-14 px-4 sm:w-28">
@@ -336,7 +336,7 @@ export default function ProductDetailsPage() {
                 Buy now
               </button>
 
-              {/* Delivery and Returns */}
+              
               <div className="grid grid-cols-2 border-t border-b border-[#d9d4ca] mt-8">
 
                 <div className="py-5 pr-4 border-r border-[#d9d4ca]">
@@ -366,7 +366,7 @@ export default function ProductDetailsPage() {
         </div>
       </section>
 
-      {/* Product Overview, Specifications and Reviews */}
+      
       <section className="bg-white px-5 sm:px-10 lg:px-[5%] py-12 lg:py-20">
         <div className="max-w-[1280px] mx-auto">
 
@@ -395,7 +395,7 @@ export default function ProductDetailsPage() {
 
           </div>
 
-          {/* Overview */}
+          
           <div id="overview" className="max-w-4xl pb-20">
 
             <p className="label-editorial text-signal mb-5">
@@ -452,7 +452,7 @@ export default function ProductDetailsPage() {
             </div>
           </div>
 
-          {/* Reviews */}
+          
           <div id="reviews" className="border-t border-[#e7e2d9] py-16">
 
             <p className="label-editorial text-signal mb-5">
@@ -496,7 +496,7 @@ export default function ProductDetailsPage() {
         </div>
       </section>
 
-      {/* Related Products */}
+      
       {relatedProducts.length > 0 && (
         <section className="bg-ivory px-5 sm:px-10 lg:px-[5%] py-16 lg:py-24">
 

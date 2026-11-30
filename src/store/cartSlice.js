@@ -41,7 +41,7 @@ const cartSlice = createSlice({
       state.items = state.items.filter((item) => item.id !== action.payload)
     },
 
-    // Clear all items from the cart after a successful order
+    
     clearCart: (state) => {
       state.items = []
     },
