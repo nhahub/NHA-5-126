@@ -6,7 +6,7 @@ export default function CategoryDetails() {
   const { categoryName } = useParams();
   const { products, loading, error } = useProducts();
 
-  // هنا بنحدد المنتجات اللي هتظهر في كل قسم
+
   const categoryFilters = {
     smartphones: (p) => p.category === "smartphones",
     laptops: (p) => p.category === "laptops",
@@ -18,7 +18,7 @@ export default function CategoryDetails() {
     smartwatches: (p) =>
       p.category === "mobile-accessories" && /watch/i.test(p.title),
 
-    // هنا بنعرض منتجات اللابتوب في قسم Gaming
+  
     gaming: (p) => p.category === "laptops",
 
     accessories: (p) => p.category === "mobile-accessories",
@@ -33,7 +33,7 @@ export default function CategoryDetails() {
     accessories: "ACCESSORIES",
   };
 
-  // بنجيب الفلتر المناسب للقسم اللي اتفتح
+  
   const filterProducts = categoryFilters[categoryName];
 
   const filteredProducts = filterProducts
