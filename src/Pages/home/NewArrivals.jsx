@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { productService } from '../../Helpers/productService'
@@ -7,7 +8,11 @@ const getDiscountedPrice = (product) => {
   const originalPrice = Number(product.price)
   const discount = Number(product.discountPercentage)
 
-  if (!discount || discount <= 0 || discount >= 100) {
+  if (!Number.isFinite(originalPrice) || !Number.isFinite(discount)) {
+    return originalPrice
+  }
+
+  if (discount <= 0 || discount >= 100) {
     return originalPrice
   }
 
@@ -16,7 +21,8 @@ const getDiscountedPrice = (product) => {
 
 const hasValidDiscount = (product) => {
   const discount = Number(product.discountPercentage)
-  return discount > 0 && discount < 100
+
+  return Number.isFinite(discount) && discount > 0 && discount < 100
 }
 
 export default function NewArrivals() {
@@ -106,8 +112,12 @@ export default function NewArrivals() {
         )}
 
         {!loading && !error && arrivals.map((item, index) => {
+          const originalPrice = Number(item.price)
           const hasDiscount = hasValidDiscount(item)
-          const discountedPrice = getDiscountedPrice(item)
+
+          const discountedPrice = hasDiscount
+            ? getDiscountedPrice(item)
+            : originalPrice
 
           return (
             <Link
@@ -145,7 +155,7 @@ export default function NewArrivals() {
 
                   {hasDiscount && (
                     <span className="text-xs text-[#706F69] line-through whitespace-nowrap">
-                      ${Number(item.price).toFixed(2)}
+                      ${originalPrice.toFixed(2)}
                     </span>
                   )}
                 </div>
