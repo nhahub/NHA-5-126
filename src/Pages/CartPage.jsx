@@ -54,7 +54,12 @@ export default function CartPage() {
                     <div className="min-w-0 self-center">
                       <p className="label-editorial text-ink mb-2">{item.brand || 'TechValut'}</p>
                       <h2 className="font-heading text-lg sm:text-xl font-medium leading-tight mb-2">{item.title}</h2>
-                      <p className="text-xs text-muted mb-4">{formatPrice(item.price)}</p>
+                      <div className="flex items-center gap-2 mb-4">
+                      <p className="text-xs font-semibold">{formatPrice(item.price)}</p>
+                      {item.hasDiscount && (
+                        <p className="text-xs text-muted line-through">{formatPrice(item.originalPrice)}</p>
+                      )}
+                    </div>
                       <button
                         type="button"
                         onClick={() => dispatch(removeFromCart(item.id))}

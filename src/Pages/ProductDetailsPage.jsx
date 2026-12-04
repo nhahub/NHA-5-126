@@ -151,7 +151,6 @@ export default function ProductDetailsPage() {
 
       <section className="px-5 sm:px-10 lg:px-[5%] pt-8 pb-24">
         <div className="max-w-[1280px] mx-auto">
-
           
           <nav
             className="flex flex-wrap items-center gap-3 text-[11px] text-muted mb-12"

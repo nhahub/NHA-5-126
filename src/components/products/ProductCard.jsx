@@ -5,8 +5,9 @@ import { addToCart } from "../../store/cartSlice";
 export default function ProductCard({ product, showDiscount = false }) {
   const dispatch = useDispatch();
 
-  const hasDiscount =
-    showDiscount && Number(product.discountPercentage) > 0;
+  const discount = Number(product.discountPercentage);
+
+  const hasDiscount = showDiscount && discount > 0 && discount < 100;
 
   const originalPrice = Number(product.price);
 
